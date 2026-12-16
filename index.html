@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o cardápio demonstrativo da Mamamia Pizzaria, monte seu pedido e explore a experiência Neon Forno.">
+    <meta name="theme-color" content="#151817">
+    <title>Mamamia Pizzaria — Pizza artesanal</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+        <a class="logo" href="#inicio" aria-label="Mamamia Pizzaria — início">Mamamia Pizzaria</a>
+
+        <div class="header-actions">
+            <button
+                class="cart-trigger"
+                type="button"
+                aria-label="Abrir seu pedido"
+                aria-haspopup="dialog"
+                aria-controls="cart-panel"
+                aria-expanded="false"
+                data-cart-open
+            >
+                <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                    <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"></path>
+                    <circle cx="10" cy="20" r="1"></circle>
+                    <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+                <span>Pedido</span>
+                <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+            </button>
+
+            <button
+                class="menu-toggle"
+                type="button"
+                aria-label="Alternar menu de navegação"
+                aria-expanded="false"
+                aria-controls="navegacao-principal"
+            >
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+
+        <nav class="menu" id="navegacao-principal" aria-label="Navegação principal">
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#historia">Nossa história</a></li>
+                <li><a href="#contato">Informações</a></li>
+            </ul>
+            <a href="#cardapio" class="botao-pedido">Fazer pedido</a>
+        </nav>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+        <section class="hero" id="inicio" aria-labelledby="titulo-principal">
+            <img
+                class="hero-image"
+                src="assets/hero-oven.jpg"
+                alt="Pizza artesanal assando em forno a lenha"
+                width="1800"
+                height="1200"
+                fetchpriority="high"
+                decoding="async"
+            >
+            <div class="hero-copy">
+                <p class="eyebrow">Pizza artesanal <span aria-hidden="true">/</span> Desde 2020</p>
+                <h1 id="titulo-principal">A noite pede <span>Mamamia.</span></h1>
+                <p class="hero-description">Receitas da casa, ingredientes frescos e aquele primeiro pedaço que já pede o segundo.</p>
+                <a class="botao-pedido" href="#cardapio">Escolher minha pizza</a>
+            </div>
+            <span class="hero-stamp" aria-hidden="true">Feita<br>com calor</span>
+        </section>
+
+        <aside class="brand-ribbon" aria-label="A Mamamia: pizza artesanal desde 2020, receitas da casa e ingredientes frescos">
+            <div class="brand-ribbon-track" aria-hidden="true">
+                <div class="brand-ribbon-set">
+                    <span>Pizza artesanal</span><i>✳</i><span>Receitas da casa</span><i>✳</i><span>Ingredientes frescos</span><i>✳</i><span>Desde 2020</span><i>✳</i>
+                </div>
+                <div class="brand-ribbon-set">
+                    <span>Pizza artesanal</span><i>✳</i><span>Receitas da casa</span><i>✳</i><span>Ingredientes frescos</span><i>✳</i><span>Desde 2020</span><i>✳</i>
+                </div>
+            </div>
+        </aside>
+
+        <section class="menu-section" id="cardapio" aria-labelledby="titulo-cardapio">
+            <p class="demo-banner" id="demo-notice" role="note">Cardápio demonstrativo — preços fictícios, sem validade comercial.</p>
+            <p class="service-mode-notice" id="service-mode-status" role="status" aria-live="polite"></p>
+
+            <div class="section-heading">
+                <p class="eyebrow">01 <span aria-hidden="true">/</span> Cardápio da casa</p>
+                <h2 id="titulo-cardapio">Nosso cardápio</h2>
+                <p class="section-intro">Pizzas da casa e combos para dividir bons momentos à mesa.</p>
+            </div>
+
+            <div class="menu-filters" role="group" aria-label="Filtrar produtos do cardápio por categoria">
+                <button class="filter-button" type="button" data-filter="all" aria-controls="lista-pizzas" aria-pressed="true">Todas</button>
+                <button class="filter-button" type="button" data-filter="classicas" aria-controls="lista-pizzas" aria-pressed="false">Clássicas</button>
+                <button class="filter-button" type="button" data-filter="especiais" aria-controls="lista-pizzas" aria-pressed="false">Especiais</button>
+                <button class="filter-button" type="button" data-filter="combos" aria-controls="lista-pizzas" aria-pressed="false">Combos</button>
+            </div>
+            <p class="visually-hidden" id="catalog-status" role="status" aria-live="polite" aria-busy="true">Carregando cardápio demonstrativo.</p>
+            <p class="visually-hidden" id="filter-status" aria-live="polite">Mostrando todas as pizzas.</p>
+
+            <div class="menu-grid" id="lista-pizzas" aria-busy="true"></div>
+            <noscript><p>Ative o JavaScript para carregar o cardápio demonstrativo.</p></noscript>
+
+            <template id="pizza-template">
+                <article class="pizza">
+                    <img data-product-image alt="" width="1200" height="900" loading="lazy" decoding="async">
+                    <div class="pizza-copy">
+                        <p class="pizza-index"><span data-product-index></span> <span aria-hidden="true">/</span> <span data-product-category-label></span></p>
+                        <h3 data-product-name></h3>
+                        <p class="pizza-description" data-product-description></p>
+                        <p class="pizza-price-label">Preço demonstrativo</p>
+                        <p class="pizza-price" data-product-price></p>
+                        <p class="pizza-availability" data-product-availability role="status" hidden></p>
+                        <button class="add-to-cart" type="button" data-add-to-cart>
+                            <span data-add-label>Adicionar ao pedido</span>
+                            <span data-add-icon aria-hidden="true">+</span>
+                        </button>
+                    </div>
+                </article>
+            </template>
+        </section>
+
+        <section class="story-section" id="historia" aria-labelledby="titulo-historia">
+            <p class="eyebrow">02 <span aria-hidden="true">/</span> Nossa história</p>
+            <h2 id="titulo-historia">Feita para reunir à mesa</h2>
+            <p>A Mamamia Pizzaria foi fundada em 2020 com o objetivo de trazer o verdadeiro sabor da pizza artesanal para a nossa comunidade. Desde então, temos nos dedicado a oferecer uma experiência gastronômica única, utilizando ingredientes de qualidade e receitas tradicionais.</p>
+            <span class="story-mark" aria-hidden="true">M</span>
+        </section>
+
+        <section class="contact-section" id="contato" aria-labelledby="titulo-contato">
+            <div class="contact-copy">
+                <p class="eyebrow">03 <span aria-hidden="true">/</span> Planeje sua noite</p>
+                <h2 id="titulo-contato">Sua próxima fatia começa aqui.</h2>
+                <p class="contact-intro">Informações da casa para você conhecer o funcionamento e seguir para o cardápio.</p>
+                <a class="contact-menu-link" href="#cardapio">Escolher minhas pizzas <span aria-hidden="true">↗</span></a>
+            </div>
+
+            <div class="contact-details" aria-label="Informações demonstrativas da pizzaria">
+                <p class="contact-demo-note">Dados fictícios para esta demonstração</p>
+                <article class="contact-card contact-card--hours">
+                    <span class="contact-card-index">01 / HORÁRIOS</span>
+                    <h3>Acenda o forno</h3>
+                    <p>Terça a domingo</p>
+                    <strong>18h — 23h</strong>
+                    <small>Segunda-feira: fechado</small>
+                </article>
+                <article class="contact-card contact-card--place">
+                    <span class="contact-card-index">02 / LOCALIZAÇÃO</span>
+                    <h3>Um ponto de encontro</h3>
+                    <p>Rua do Forno, 27</p>
+                    <strong>Centro · São Paulo, SP</strong>
+                    <small>Endereço ilustrativo, sem atendimento real.</small>
+                </article>
+                <article class="contact-card contact-card--order">
+                    <span class="contact-card-index">03 / PEDIDOS</span>
+                    <h3>Monte do seu jeito</h3>
+                    <p>Escolha os sabores no cardápio e experimente o fluxo demonstrativo de pedido.</p>
+                    <small>Sem cobrança, preparo ou entrega reais.</small>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="cart-dialog" id="cart-panel" aria-labelledby="cart-title">
+        <div class="cart-dialog-header">
+            <div>
+                <p class="eyebrow">Seu pedido</p>
+                <h2 id="cart-title">Carrinho</h2>
+            </div>
+            <button class="cart-close" type="button" aria-label="Fechar carrinho" data-cart-close>×</button>
+        </div>
+        <p class="cart-empty" id="cart-empty">Seu pedido ainda está vazio. Escolha uma pizza do cardápio para começar.</p>
+        <ul class="cart-items" id="cart-items" aria-live="polite" aria-relevant="additions removals"></ul>
+        <template id="cart-item-template">
+            <li class="cart-item">
+                <div class="cart-item-copy">
+                    <h3 data-cart-item-name></h3>
+                    <p data-cart-item-price></p>
+                    <p data-cart-item-subtotal></p>
+                </div>
+                <div class="cart-item-quantity" role="group" aria-label="Quantidade da pizza">
+                    <button type="button" data-quantity-decrease aria-label="Diminuir quantidade">−</button>
+                    <output data-cart-item-quantity>1</output>
+                    <button type="button" data-quantity-increase aria-label="Aumentar quantidade">+</button>
+                </div>
+                <button class="cart-item-remove" type="button" data-cart-remove>Remover</button>
+            </li>
+        </template>
+        <div class="cart-dialog-footer">
+            <button class="cart-clear" type="button" data-cart-clear disabled>Limpar carrinho</button>
+            <div class="cart-summary" id="cart-summary" hidden>
+                <span>Total demonstrativo</span>
+                <output id="cart-subtotal">R$ 0,00</output>
+            </div>
+            <button class="cart-checkout" type="button" data-checkout disabled>Finalizar pedido de demonstração</button>
+            <p class="cart-checkout-status" id="cart-checkout-status" role="status" aria-live="polite"></p>
+            <p class="cart-status" id="cart-status" role="status" aria-live="polite"></p>
+        </div>
+    </dialog>
+
+    <dialog class="demo-order-dialog" id="demo-order-dialog" aria-labelledby="demo-order-title">
+        <p class="eyebrow">Simulação concluída</p>
+        <h2 id="demo-order-title">Pedido de demonstração concluído com sucesso!</h2>
+        <p>Identificador: <output id="demo-order-number"></output></p>
+        <p id="demo-order-message">Nenhum pagamento foi realizado, nenhum pedido real foi enviado e nenhuma entrega foi solicitada.</p>
+        <p id="whatsapp-demo-instructions" role="status" aria-live="polite" hidden></p>
+        <div class="whatsapp-demo-form" id="whatsapp-demo-form" hidden>
+            <label for="whatsapp-demo-number">Número de destino da pizzaria no WhatsApp</label>
+            <input id="whatsapp-demo-number" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="whatsapp-demo-instructions" placeholder="55 + DDD + telefone da pizzaria">
+            <button class="form-submit" type="button" data-whatsapp-demo-prepare>Preparar mensagem</button>
+        </div>
+        <a class="form-submit whatsapp-demo-link" id="whatsapp-demo-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="Abrir pedido demonstrativo preenchido no WhatsApp" hidden>
+            Abrir pedido no meu WhatsApp <span aria-hidden="true">↗</span>
+        </a>
+        <button class="form-submit" type="button" data-demo-order-close>Voltar ao cardápio</button>
+    </dialog>
+
+    <footer class="site-footer">
+        <a class="logo" href="#inicio">Mamamia Pizzaria</a>
+        <p>Pizza artesanal. Bons momentos à mesa.</p>
+        <nav aria-label="Navegação do rodapé">
+            <a href="#cardapio">Cardápio</a>
+            <a href="#historia">Nossa história</a>
+            <a href="#contato">Informações</a>
+        </nav>
+        <a class="back-to-top" href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </footer>
+</body>
+</html>

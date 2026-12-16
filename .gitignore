@@ -1,0 +1,23 @@
+# Local credentials and environment files
+js/supabase-config.local.js
+.env
+.env.*
+!.env.example
+
+# Local editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Build output, dependencies, and logs
+node_modules/
+dist/
+build/
+.vercel/
+.netlify/
+*.log
+
+# Private implementation notes
+docs/superpowers/
